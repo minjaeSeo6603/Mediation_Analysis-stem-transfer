@@ -1,0 +1,58 @@
+===========================================================
+ Miller (2026) Replication: NLSY97 BA holders, M1 -> M7
+===========================================================
+
+DV     : log(hourly wage, 2024 dollars)
+Sample : N = 2306 (M1) ... N = 692 (M7)
+Median FTE annual wage (2024 $): $88181
+
+---  Stepped log-wage regressions  ---
+Model                     beta(log)           SE            p          N approx $/yr*
+M1_raw                      -0.1320       0.0328       0.0001       2306       -11643
+M2_ability                  -0.0672       0.0407       0.0989       1570        -5926
+M3_demographics             -0.0800       0.0407       0.0495       1570        -7053
+M4_ses                      -0.0859       0.0408       0.0352       1569        -7576
+M5a_confounder              -0.0496       0.0518       0.3389        900        -4372
+M5b_mediator                -0.0446       0.0539       0.4087        845        -3932
+M6_parentEd                 -0.0440       0.0539       0.4147        845        -3881
+M7_geog_a12                 -0.0616       0.0607       0.3109        692        -5430
+
+* approx $/yr = beta(log) x median FTE annual.  Rough sanity check.
+
+---  Side-by-side: Miller (2026) vs. our NLSY97 estimate  ---
+
+                                 Miller(2026)    NLSY97
+Raw transfer penalty             -$7,000/yr      -11643$/yr (M1)
+After ability (mismatch story)   --              -5926$/yr (M2)
+After + demog + SES              --              -7576$/yr (M4)
+After + Achenbach 1997           --              -4372$/yr (M5a)
+After + MHI-5 2004 (mediator)    --              -3932$/yr (M5b)
+After + parent education         --              -3881$/yr (M6)
+After + geog at age 12           --              -5430$/yr (M7)
+
+---  Decomposition: where does the raw penalty go?  ---
+    NOTE the methodological distinction below:
+       * 'Confounder' = pre-treatment variable that absorbs SELECTION bias.
+       * 'Mediator'   = post-treatment variable that captures a MECHANISM.
+       Achenbach 1997 (age 12-17) is pre-treatment, so confounder.
+       MHI-5 2004     (age 20-24) is post-treatment, so candidate mediator.
+
+Academic ability (AFQT+GPA, Miller mismatch)        :  49.1%
+Demographics (sex/race/region)                      :  -9.7%
+Family income (log fam_inc)                         :  -4.5%
+Achenbach 1997 (pre-treatment confounder, Heckman)  :  27.5%
+MHI-5 2004 (post-treatment candidate mediator)      :   3.8%
+Parent education                                    :   0.4%
+Geography at age 12                                 : -13.3%
+RESIDUAL                                            :  46.6%
+
+===========================================================
+ Interpretation
+===========================================================
+If ABILITY explains a large share, this aligns with Miller's
+'academic mismatch' interpretation -- transfers underperform
+because they were under-prepared, not because transfer per se hurts.
+
+RESIDUAL after all observables = unexplained slice that Miller's
+RD LATE captures and that the dissertation positions as the space
+for psychological / parental / institutional mechanisms.

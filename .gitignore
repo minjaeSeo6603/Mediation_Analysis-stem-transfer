@@ -1,0 +1,27 @@
+# Raw NLSY97 extracts (BLS license; do not commit)
+01_data/raw/
+
+# OS / editor cruft
+.DS_Store
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+*.Rproj.user/
+.vscode/
+.idea/
+
+# R session
+.Renviron
+.Rprofile
+
+# LaTeX build artifacts
+03_writeup/*.aux
+03_writeup/*.log
+03_writeup/*.out
+03_writeup/*.fdb_latexmk
+03_writeup/*.fls
+03_writeup/*.bbl
+03_writeup/*.blg
+03_writeup/*.toc
+03_writeup/*.synctex.gz

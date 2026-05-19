@@ -1,0 +1,55 @@
+=================================================================
+ STAGE 16: Track-classification timing robustness
+=================================================================
+
+CC enrollees (ever_2yr=1)              : 3032
+  with first-major observed             : 1453
+  with last-major observed              : 1448
+  with BOTH observed (used in cross-tab): 1448
+
+========== TEST (1): EARLIEST vs LATEST classification agreement ==========
+           last
+first       Transfer Workforce Mixed
+  Transfer       199        12    69
+  Workforce       15       165    38
+  Mixed           51        35   864
+
+Agreement rate (diagonal): 84.8%
+Cohen's kappa:
+  kappa = 0.698  (>0.6 = substantial, >0.8 = almost perfect)
+
+========== TEST (2): BA completion by EARLIEST track ==========
+   first_track           label     N  n_ba pct_ba
+         <int>          <char> <int> <int>  <num>
+1:           1  Transfer-track   282   123   43.6
+2:           2 Workforce-track   219    53   24.3
+3:           3           Mixed   952   298   31.3
+
+--- LPM: P(BA | ever_2yr) ~ EARLIEST_track + controls ---
+# A tibble: 5 × 5
+  term                estimate std.error statistic p.value
+  <chr>                  <dbl>     <dbl>     <dbl>   <dbl>
+1 track_f2             -0.140     0.0581    -2.40   0.0167
+2 track_f3             -0.0314    0.0432    -0.725  0.468 
+3 ability_afqt_pctile   0.0026    0.0008     3.24   0.0012
+4 ability_hs_gpa        0.0718    0.0285     2.52   0.0119
+5 ses_max_parent_ed     0.0089    0.0046     1.94   0.0523
+
+========== TEST (3): Side-by-side -- LATEST vs EARLIEST classification ==========
+
+  Belfield-Bahr coefficient (track_f2 = Workforce vs Transfer ref):
+    EARLIEST major: -0.1395  SE = 0.0581  p = 0.0167  (N = 743)
+    LATEST   major: -0.1485  SE = 0.0597  p = 0.0131  (N = 740)
+
+  Both should be NEGATIVE and SIGNIFICANT for a robust Belfield-Bahr
+  finding (workforce-track has lower BA completion).
+
+========== TEST (4): Wage penalty by EARLIEST track ==========
+                        track    beta     se      p     n n_treat dollar_yr
+                       <char>   <num>  <num>  <num> <int>   <int>     <num>
+1:  Transfer-track (EARLIEST) -0.0256 0.1317 0.8468    70     108     -2254
+2: Workforce-track (EARLIEST) -0.1583 0.2623 0.5610    23      45    -13963
+3:           Mixed (EARLIEST)  0.0653 0.1024 0.5248   154     234      5755
+
+========== Verdict ==========
+ROBUST: Both timings show significant negative Belfield-Bahr effect. 

@@ -1,0 +1,28 @@
+=================================================================
+ ACME with LATENT MHI mental-health factor (1-factor EFA from
+ MHI-5 panels 2004 / 2006 / 2008; omega = 0.763)
+ Mediator: psych_mhi_factor (z-scored latent score)
+ Outcome:  log hourly wage 2024$
+ Sample:   N = 900 BA-holder complete-case
+=================================================================
+
+Imai-Keele-Yamamoto ACME (quasi-Bayesian, sims = 1000):
+
+  ACME (mediated)          : +0.00330  [-0.00481, +0.01432]  p = 0.404
+  ADE (direct effect)      : -0.05257  [-0.15812, +0.05184]  p = 0.318
+  Total effect             : -0.04927  [-0.15587, +0.05221]  p = 0.342
+  Prop. mediated           : -0.029  [-0.712, +0.656]  p = 0.614
+
+--- Comparison: single-indicator MHI-5 2004 (table38) vs latent factor ---
+  MHI 2004 single ACME : +0.00086, 95% CI [-0.0047, +0.0069]
+  Latent factor ACME   : +0.00330, 95% CI [-0.00481, +0.01432]
+
+Interpretation
+--------------
+The latent-factor specification reduces measurement error in the
+mediator by combining three panels of MHI-5 into a single score with
+omega = 0.763 reliability. If single-indicator ACME was attenuated by
+classical measurement error, the latent-factor ACME would be larger in
+magnitude. If both ACMEs are near zero with overlapping CIs, the null
+on post-treatment mental-health mediation is robust to the choice of
+mediator construction.

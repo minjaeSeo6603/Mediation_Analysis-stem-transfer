@@ -1,0 +1,26 @@
+=================================================================
+ STAGE 10: Propensity Score Matching
+ Project: Bridging the Gap (NLSY97 BA holders)
+=================================================================
+
+Sample (BA + complete cases) : N = 739
+Treated (transfer)            : N = 194
+Control (non-transfer)        : N = 545
+Logit pseudo-R^2              : 0.139
+Common support overlap        : [0.023, 0.799]
+Common-support retention      : 98.6%
+
+--- ATT estimates (log hourly wage in 2024 dollars) ---
+OLS  (no matching)        : -0.0589 log (~ -5195 $/yr)
+PSM  1:1 NN (PRIMARY)     : -0.0753 log (~ -6647 $/yr)
+PSM  1:3 NN               : -0.0689 log (~ -6084 $/yr)
+IPW  (no matching)        : -0.0881 log (~ -7770 $/yr)
+AIPW (doubly robust)      : -0.0708 log (~ -6244 $/yr)  p = 0.2492
+
+--- ATT (weeks unemployed strict) ---
+PSM  1:1 NN               : -0.5943 weeks  p = 0.9159
+
+--- Comparison to Miller (2026) RD LATE: -$7,000 / yr ---
+If PSM ATT is close to OLS, selection-on-observables is doing the work.
+If PSM ATT is much smaller, OLS overstated penalty (selection bias > 0).
+If PSM ATT is much larger, OLS understated penalty (selection bias < 0).

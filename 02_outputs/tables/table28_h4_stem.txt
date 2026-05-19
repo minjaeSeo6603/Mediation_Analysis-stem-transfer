@@ -1,0 +1,83 @@
+=================================================================
+ STAGE 17: H4 -- STEM major x Transfer x First-gen
+=================================================================
+
+--- (a) Sample composition (BA holders with major observed) ---
+        stem
+transfer   0   1
+       0 379  52
+       1 335  53
+
+Total BA holders with major observed: 819
+STEM-major rate among non-transfers : 12.1%
+STEM-major rate among transfers     : 13.7%
+
+--- (A) Wage penalty by STEM-major status ---
+    log w_i = a + b1*T + b2*STEM + d*(T*STEM) + X'g + e
+
+                     Estimate Std. Error t value Pr(>|t|)
+trt_transfer           0.0338     0.0797  0.4237   0.6721
+is_stem                0.0135     0.1513  0.0893   0.9289
+trt_transfer:is_stem   0.1562     0.1970  0.7927   0.4287
+
+Non-STEM transfer penalty : +0.0338 log = +2979 $/yr
+STEM transfer penalty     : +0.1900 log = +16752 $/yr
+STEM 'shield' effect (interaction): +0.1562 log (p = 0.4287)
+
+--- (B) Wage penalty by first-generation status ---
+    log w_i = a + b1*T + b2*FG + d*(T*FG) + X'g + e
+
+                           Estimate Std. Error t value Pr(>|t|)
+trt_transfer                -0.0553     0.0611 -0.9064   0.3650
+ses_first_gen               -0.0774     0.0723 -1.0708   0.2846
+trt_transfer:ses_first_gen  -0.0495     0.1273 -0.3885   0.6978
+
+Continuing-gen transfer penalty: -0.0553 log = -4880 $/yr
+First-gen transfer penalty     : -0.1048 log = -9242 $/yr
+First-gen 'amplification'      : -0.0495 log (p = 0.6978)
+
+--- (C) H4 -- TRIPLE interaction Transfer x STEM x First-gen ---
+    log w_i = a + b1*T + b2*S + b3*F + d1*TS + d2*TF + d3*SF + d4*TSF + X'g
+
+                                   Estimate Std. Error t value Pr(>|t|)
+trt_transfer                         0.0054     0.0929  0.0577   0.9540
+is_stem                             -0.0377     0.1658 -0.2274   0.8203
+ses_first_gen                       -0.1514     0.1230 -1.2304   0.2198
+trt_transfer:is_stem                 0.2580     0.2166  1.1910   0.2349
+trt_transfer:ses_first_gen           0.0749     0.1716  0.4366   0.6628
+is_stem:ses_first_gen                0.2441     0.3835  0.6366   0.5250
+trt_transfer:is_stem:ses_first_gen  -0.7809     0.5755 -1.3567   0.1762
+
+--- (C2) 8-cell mean log wage (T x STEM x FirstGen) ---
+              cell     N mean_log_wage mean_wage
+            <char> <int>         <num>     <num>
+1: T=0_STEM=0_FG=0   274         3.652     47.91
+2: T=0_STEM=0_FG=1   105         3.557     44.55
+3: T=0_STEM=1_FG=0    41         3.895     54.33
+4: T=0_STEM=1_FG=1    11         3.640     41.41
+5: T=1_STEM=0_FG=0   240         3.615     44.54
+6: T=1_STEM=0_FG=1    95         3.679     53.06
+7: T=1_STEM=1_FG=0    38         3.805     50.79
+8: T=1_STEM=1_FG=1    15         3.517     36.57
+
+--- (D) Job quality LPM -- Pr(high-skill occupation) ---
+    Pr(HiSkill) = a + b1*T + b2*FG + d*(T*FG) + X'g + e
+
+                           Estimate Std. Error t value Pr(>|t|)
+trt_transfer                 0.0208     0.0441  0.4726   0.6366
+ses_first_gen                0.0564     0.0519  1.0866   0.2775
+trt_transfer:ses_first_gen  -0.1038     0.0919 -1.1297   0.2589
+
+Marginal high-skill-occ probability by group (means):
+   trt_transfer ses_first_gen     N pct_high_skill_occ
+          <int>         <int> <int>              <num>
+1:            0             0  1567               48.1
+2:            0             1   377               47.5
+3:            1             0   539               42.3
+4:            1             1   178               33.1
+
+--- (E) Pr(high-skill occ) ~ Transfer * STEM (H4 outcome side) ---
+                     Estimate Std. Error t value Pr(>|t|)
+trt_transfer           0.0482     0.0703  0.6862   0.4932
+is_stem                0.1918     0.1304  1.4717   0.1424
+trt_transfer:is_stem  -0.1340     0.1692 -0.7920   0.4291

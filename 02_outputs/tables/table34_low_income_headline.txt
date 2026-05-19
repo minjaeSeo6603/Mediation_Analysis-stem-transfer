@@ -1,0 +1,49 @@
+=================================================================
+ STAGE 20: LOW-INCOME-ONLY HEADLINE (5 estimators)
+ Sample restricted to BA holders with family income < median
+=================================================================
+
+Median family income (cutoff)    : $44875
+Full BA holders                  : 2661
+Low-income BA holders            : 1323  (49.7%)
+  of which transfers   (T=1)     : 332
+  of which freshmen    (T=0)     : 991
+Complete-case PSM sample         : 380 (treated 92, control 288)
+McFadden pseudo-R^2 (PS)         : 0.154
+Common support range             : [0.014, 0.693]
+Common-support retention         : 97.6%
+Median FTE wage in this sample   : $86746
+
+--- Five estimators on log hourly wage 2024$ ---
+Estimator                   beta(log)           $/yr      p-value        N
+OLS (full controls)           -0.0544          -4721       0.4867      380
+PSM 1:1 NN (caliper)          +0.0235          +2043       0.8037      153
+PSM 1:3 NN (caliper)          -0.0883          -7659       0.2816      219
+AIPW (doubly robust)          -0.1054          -9146       0.2571      380
+IPW (trimmed at 99%)          -0.1175         -10193       0.0462      380
+
+--- Comparison: pooled BA (Stage 10) vs low-income only (Stage 20) ---
+                          Pooled (Stage 10)    Low-income only (Stage 20)
+OLS                     -0.0589 log          -0.0544 log
+                       (-5195 $/yr)         (-4721 $/yr)
+PSM 1:1 NN              -0.0753 log          +0.0235 log
+                       (-6647 $/yr)         (+2043 $/yr)
+AIPW                    -0.0708 log          -0.1054 log
+                       (-6244 $/yr)         (-9146 $/yr)
+IPW                     -0.0881 log          -0.1175 log
+                       (-7770 $/yr)         (-10193 $/yr)
+
+--- INTERPRETATION ---
+(1) The low-income-only headline targets the population the title
+    explicitly claims: low-income community-college transfer students.
+(2) Sample shrinks from N=2,661 (full BA) to N=1,323 (low-income BA);
+    complete-case PSM sample shrinks accordingly.
+(3) Lower-bound defense applies: BA-restriction collider bias inflates
+    beta(transfer) toward zero. The low-income-only headline is
+    therefore a conservative lower bound on the true population effect
+    among low-income would-be transfers.
+(4) Low-income transfers face the steepest BA-completion barrier
+    (Stage 13 implies workforce-track AAS dropout is more common in
+    low-income strata), so the collider bias is *stronger* here than
+    in the pooled BA sample. The lower-bound interpretation is even
+    more conservative.

@@ -1,0 +1,27 @@
+=================================================================
+ STAGE 15: Bootstrap CIs for PSM 1:1 NN ATT  (B = 1000)
+=================================================================
+
+Sample (BA + complete cases): N = 739
+Median FTE wage (2024 $)    : $88245
+
+--- Point estimates (full sample, 1:1 NN, caliper 0.2 SD) ---
+Beta (log)        : -0.0753
+Asymptotic SE     : 0.0693
+Asymptotic p      : 0.2776
+Approx $/yr       : $-6647
+
+--- Bootstrap distribution (1000 reps) ---
+Bootstrap mean    : -0.0555 log  ($-4894/yr)
+Bootstrap SE      : 0.0897
+Bootstrap 95% CI : [-0.2348, +0.1226] log  [$-20722, $+10815]/yr
+Bootstrap 50% CI : [-0.1149, +0.0032] log
+
+--- Compare bootstrap CI to Miller's RD LATE -$7,000/yr ---
+Miller (2026) point estimate     : $-7,000/yr
+Our PSM bootstrap 95% CI         : [$-20722, $+10815]/yr
+Miller's $-7,000 inside our 95% CI? YES (results converge)
+
+--- Significance tests ---
+ATT significantly < 0 at 95% (CI doesn't cross 0)? NO
+ATT significantly < 0 at 90% (CI doesn't cross 0)? NO

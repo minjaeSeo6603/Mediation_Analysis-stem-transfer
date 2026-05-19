@@ -1,0 +1,33 @@
+=================================================================
+ STAGE 19 -- TABLE 31 (replica of Andrews-Li-Lovenheim 2014 Table 5)
+ Differences in earnings between direct attendees (4yr-native) and
+ transfers (2yr-to-4yr), conditional on graduation (BA holders only)
+=================================================================
+
+Sample (BA holders with wage observed): N range 359 - 1282
+
+                              Spec 1         Spec 2         Spec 3
+                            (HS-proxy)    (+ Demog+HS)    (+ Major)
+--------------------------------------------------------------------
+Transfer beta(log)       -0.1096***    -0.1056***    -0.0114   
+       (Robust SE)      (0.0413)      (0.0406)      (0.0648)
+Approx $/yr at $88181     -9666         -9308         -1004
+Observations             1282           1282           359
+R-squared                0.082         0.111         0.178
+--------------------------------------------------------------------
+HS proxy (AFQT, HS GPA, region@12, MSA@12)    YES  YES  YES
+Demographic (sex, race, log fam inc, par ed)  no   YES  YES
+College major (7 NCES CIP-2010 groups)        no   no   YES
+hourly_year FE (panel-time)                   YES  YES  YES
+Robust SEs (HC1)                              YES  YES  YES
+--------------------------------------------------------------------
+*** p<0.01, ** p<0.05, * p<0.10
+
+--- ALL (2014) Table 5 reference values: CC -> UT row -----
+  Spec 1 (HS-FE only):           -0.189 (s.e. 0.015)
+  Spec 2 (+ Demog + HS):         -0.138 (s.e. 0.015)
+  Spec 3 (+ Major + College GPA):-0.092 (s.e. 0.014)
+  Andrews et al. note: adding college controls cuts |beta| ~50%.
+  We replicate this descriptive pattern (ABM 2012 caveat: post-tx
+  major control is endogenous; treat the M2->M3 shift as descriptive
+  composition, not causal mediation).

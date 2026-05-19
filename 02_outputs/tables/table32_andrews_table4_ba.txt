@@ -1,0 +1,26 @@
+=================================================================
+ STAGE 19 -- TABLE 32 (replica of Andrews-Li-Lovenheim 2014 Table 4)
+ Differences in BA attainment, full sample (ever attended 2yr)
+ Sample: respondents who started at a 2yr (CC enrollees)
+=================================================================
+
+Sample (ever-2yr): N range 681 - 1465
+
+                              Spec 1         Spec 2         Spec 3
+                            (HS-proxy)    (+ Demog+HS)    (+ Major)
+--------------------------------------------------------------------
+Transfer beta (LPM)      +0.5404***    +0.5353***    +0.4559***
+       (Robust SE)      (0.0229)      (0.0231)      (0.0338)
+Approx pp change         +54.0          +53.5          +45.6
+Observations             1465           1458           681
+R-squared                0.386         0.394         0.307
+--------------------------------------------------------------------
+*** p<0.01, ** p<0.05, * p<0.10
+
+--- ALL (2014) Table 4 panel A reference: 'CC -> Other 4-year' col -
+  Spec 1 (HS FE):                +0.005 (s.e. 0.003)  ~ +0.5pp
+  Spec 2 (Demog + HS):           +0.030 (s.e. 0.003)  ~ +3.0pp
+  Andrews et al. find that transfer is associated with HIGHER BA
+  attainment in the full sample (because 2yr-only persisters often
+  drop out). This is mechanically larger in NLSY97 because anyone
+  observed on the BA->4yr pathway is by definition a transfer.

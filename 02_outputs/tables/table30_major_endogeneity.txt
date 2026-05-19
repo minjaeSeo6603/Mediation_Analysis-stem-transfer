@@ -1,0 +1,68 @@
+=================================================================
+ STAGE 18: Major-as-control vs Major-as-outcome diagnostic
+=================================================================
+
+Common complete-case sample: N = 249
+  of which transfer (T=1)   : 124 (49.8%)
+  STEM rate (overall)       : 15.3%
+  STEM rate among transfers : 16.9%
+  STEM rate among non-trans : 13.6%
+
+--- Side-by-side: beta(transfer) on log wage, identical sample ---
+
+Spec                               beta_log         SE        p approx $/yr
+A: no major control                 +0.0602     0.0739    0.416      +4712
+B: + 7 major-group FE               +0.0242     0.0731    0.741      +1890
+C: + STEM dummy alone               +0.0572     0.0740    0.440      +4477
+D: + STEM dummy + interaction       +0.0338     0.0797    0.672      +2644
+
+  Spec D (T x STEM)         : beta = +0.1562 (SE 0.1970, p 0.429)
+
+--- DELTA: how much does beta(transfer) shift relative to Spec A? ---
+  B - A (adding 7 major FE)     : -0.0361 log-points = -2822 $/yr
+  C - A (adding STEM dummy)     : -0.0030 log-points = -235 $/yr
+
+If delta is large and positive (penalty shrinks toward zero), the
+transfer wage gap operates partly through major sorting. If delta is
+near zero, the penalty is INDEPENDENT of major channel.
+
+CAVEAT (Altonji-Blom-Meghir 2012): conditioning on major induces
+collider bias if motivation/network/preferences (unobserved) affect
+BOTH major choice AND wages. The delta is descriptive, not a causal
+decomposition.
+
+--- Heckman channel: does pre-treatment behavior predict major? ---
+
+# A tibble: 4 × 5
+  term                  estimate std.error statistic p.value
+  <chr>                    <dbl>     <dbl>     <dbl>   <dbl>
+1 psych_behav_prob_1997   0.0134    0.0209     0.641  0.522 
+2 ability_afqt_pctile     0.0021    0.0015     1.44   0.151 
+3 ability_hs_gpa          0.115     0.0566     2.03   0.0435
+4 ses_max_parent_ed       0.0035    0.0097     0.356  0.722 
+
+  Achenbach 1997 -> Pr(high-pay major):
+    beta = +0.0134 (SE 0.0209, p 0.522)
+
+  Higher Achenbach (more behavioral problems at age 12-17) SHOULD
+  predict less likely to enter STEM/Bus/Health (negative coefficient)
+  if non-cognitive skills sort respondents into demanding majors.
+  This is the Heckman channel for major selection (ABM 2012).
+
+=================================================================
+ SUMMARY: Major as control or outcome?
+=================================================================
+
+  Spec A (no major)       : beta = +0.0602  (~ +4712 $/yr)
+  Spec B (+ major FE)     : beta = +0.0242  (~ +1890 $/yr)
+  |beta| shrinks by         : +59.9% when major FE is added
+
+  Interpretation depends on the timing of major declaration:
+    - If major is post-treatment (most NLSY97 BA holders), then
+      Spec B is conditioning on a MEDIATOR. Spec A captures the
+      TOTAL transfer effect (the policy-relevant quantity).
+    - The shrinkage from A to B is suggestive of a major-sorting
+      channel, but not identified causally (ABM 2012 collider).
+
+  Recommended primary spec: A (no major control).
+  Report B as a within-major descriptive comparison only.

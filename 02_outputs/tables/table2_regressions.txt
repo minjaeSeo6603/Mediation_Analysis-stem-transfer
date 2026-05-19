@@ -1,0 +1,63 @@
+===========================================================
+ Transfer Penalty (NLSY97 BA holders, merged extracts)  M1-M7
+===========================================================
+M1: bivariate              | M2: + AFQT/GPA       (Miller mismatch)
+M3: + sex/race/region      | M4: + log(family income)
+M5: + psych                | M6: + parent education (NEW)
+M7: + geography age 12 (NEW)
+
+
+----- DV: out_wks_unemp_strict (weeks unemployed, lifetime) -----
+  M1_raw          beta =  +7.8434  SE=2.2965  t= 3.42  p=0.0006  N=2661  R2=0.004
+  M2_ability      beta =  +1.5366  SE=2.6637  t= 0.58  p=0.5641  N=1797  R2=0.050
+  M3_demogr       beta =  +3.0007  SE=2.6676  t= 1.12  p=0.2608  N=1797  R2=0.085
+  M4_ses_inc      beta =  +3.3350  SE=2.6779  t= 1.25  p=0.2131  N=1788  R2=0.089
+  M5_psych        beta =  +2.1411  SE=3.4779  t= 0.62  p=0.5383  N=1015  R2=0.109
+  M6_parentEd     beta =  +2.1678  SE=3.4757  t= 0.62  p=0.5330  N=1015  R2=0.111
+  M7_geog_a12     beta =  -0.3652  SE=3.8671  t=-0.09  p=0.9248  N=833  R2=0.107
+
+----- DV: out_employment_rate (share of obs weeks employed) -----
+  M1_raw          beta =  +0.0133  SE=0.0066  t= 2.03  p=0.0422  N=2661  R2=0.002
+  M2_ability      beta =  +0.0184  SE=0.0083  t= 2.23  p=0.0261  N=1797  R2=0.009
+  M3_demogr       beta =  +0.0260  SE=0.0083  t= 3.11  p=0.0019  N=1797  R2=0.032
+  M4_ses_inc      beta =  +0.0221  SE=0.0083  t= 2.68  p=0.0075  N=1788  R2=0.055
+  M5_psych        beta =  +0.0259  SE=0.0111  t= 2.33  p=0.0198  N=1015  R2=0.061
+  M6_parentEd     beta =  +0.0258  SE=0.0111  t= 2.33  p=0.0202  N=1015  R2=0.066
+  M7_geog_a12     beta =  +0.0238  SE=0.0124  t= 1.91  p=0.0562  N=833  R2=0.057
+
+----- DV: log_cum_wks (log(cumulative weeks worked + 1)) -----
+  M1_raw          beta =  -0.0503  SE=0.0328  t=-1.54  p=0.1247  N=2466  R2=0.001
+  M2_ability      beta =  -0.0641  SE=0.0399  t=-1.61  p=0.1081  N=1666  R2=0.005
+  M3_demogr       beta =  -0.0399  SE=0.0406  t=-0.98  p=0.3249  N=1666  R2=0.017
+  M4_ses_inc      beta =  -0.0527  SE=0.0404  t=-1.30  p=0.1925  N=1658  R2=0.022
+  M5_psych        beta =  -0.0857  SE=0.0589  t=-1.46  p=0.1460  N=953  R2=0.026
+  M6_parentEd     beta =  -0.0853  SE=0.0589  t=-1.45  p=0.1479  N=953  R2=0.027
+  M7_geog_a12     beta =  -0.0654  SE=0.0619  t=-1.06  p=0.2911  N=780  R2=0.034
+
+===========================================================
+ Heterogeneity by family income (above/below median) 
+===========================================================
+Median baseline family income = $44875
+
+# A tibble: 4 × 5
+  term                     estimate std.error statistic p.value
+  <chr>                       <dbl>     <dbl>     <dbl>   <dbl>
+1 trt_transfer               -5.33      4.82     -1.10    0.270
+2 dem_low_ses                 1.33      3.39      0.393   0.694
+3 ses_max_parent_ed           0.628     0.455     1.38    0.168
+4 trt_transfer:dem_low_ses   14.7       6.49      2.26    0.024
+
+Key: trt_transfer:dem_low_ses > 0 = low-SES transfers face EXTRA penalty
+
+===========================================================
+ Heterogeneity by FIRST-GENERATION status (NEW)
+===========================================================
+# A tibble: 3 × 5
+  term                       estimate std.error statistic p.value
+  <chr>                         <dbl>     <dbl>     <dbl>   <dbl>
+1 trt_transfer                  2.30       3.89     0.592   0.554
+2 ses_first_gen                -3.22       4.56    -0.706   0.480
+3 trt_transfer:ses_first_gen   -0.587      7.93    -0.074   0.941
+
+Key: trt_transfer:ses_first_gen > 0 = first-gen transfers face EXTRA penalty
+     (= NLSY's most direct test of the parental-information mechanism)

@@ -1,0 +1,41 @@
+=================================================================
+ STAGE 22: Latent-skill ladder vs single-indicator ladder
+ Pre-treatment factors: cog_factor (AFQT + HS GPA),
+                        nc_factor  (-Achenbach + Optimism)
+=================================================================
+
+Median FTE wage (2024 $): $88181
+
+---  NATURAL-SAMPLE ladder (single + latent indicators)  ---
+
+Spec                     beta_log           SE          p        N         $/yr
+M1_raw                    -0.1320       0.0328     0.0001     2306       -11643
+M2a_AFQT_GPA              -0.0672       0.0407     0.0989     1570        -5926
+M2b_cog_factor            -0.0657       0.0410     0.1092     1570        -5797
+M3_demog                  -0.0737       0.0408     0.0712     1570        -6500
+M4_ses                    -0.0802       0.0409     0.0500     1569        -7072
+M5a_Achenbach             -0.0463       0.0519     0.3732      900        -4081
+M5b_nc_factor             -0.0380       0.0521     0.4657      898        -3352
+M6_parentEd               -0.0380       0.0521     0.4653      898        -3355
+
+---  COMMON-SAMPLE ladder (N = 898 held fixed)  ---
+
+Spec                     beta_log           SE          p        N         $/yr
+M1_raw                    -0.1103       0.0502     0.0282      898        -9722
+M2a_AFQT_GPA              -0.0309       0.0506     0.5417      898        -2726
+M2b_cog_factor            -0.0310       0.0510     0.5426      898        -2737
+M3_demog                  -0.0388       0.0513     0.4501      898        -3419
+M4_ses                    -0.0445       0.0515     0.3879      898        -3920
+M5a_Achenbach             -0.0408       0.0521     0.4333      898        -3598
+M5b_nc_factor             -0.0380       0.0521     0.4657      898        -3352
+M6_parentEd               -0.0380       0.0521     0.4653      898        -3355
+
+--- Non-cognitive attenuation share (common sample) ---
+  Single-indicator Achenbach        :   3.3%
+  Latent NC factor (-Ach + Optimism):   5.8%
+  Difference                        :  +2.5 pp
+
+--- Cognitive attenuation share (common sample) ---
+  Single-indicator AFQT + HS GPA    :  72.0%
+  Latent cog factor (PC1)           :  71.8%
+  Difference                        :  -0.1 pp

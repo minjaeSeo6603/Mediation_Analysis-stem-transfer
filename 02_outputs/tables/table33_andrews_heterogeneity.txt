@@ -1,0 +1,26 @@
+=================================================================
+ STAGE 19 -- TABLE 33 (replica of Andrews-Li-Lovenheim 2014, Sec 3.5)
+ Heterogeneity by race and gender on log hourly wage
+ Preferred spec: Spec 2 (+ Demog + HS), no major control
+=================================================================
+
+--- (a) By race/ethnicity ---
+Group                   beta(log)  Robust SE          p      N         $/yr
+White/Other               -0.1132     0.0526     0.0316    859        -9986
+Black                     -0.0249     0.0872     0.7751    250        -2199
+Hispanic                  -0.1763     0.1021     0.0864    162       -15549
+Mixed                          NA         NA         NA     23           NA
+
+--- (b) By gender ---
+Group                   beta(log)  Robust SE          p      N         $/yr
+Male                      -0.0530     0.0632     0.4022    542        -4675
+Female                    -0.1412     0.0526     0.0074    740       -12451
+
+--- Pooled reference ---
+All BA holders (pooled)    -0.1056     0.0406     0.0094   1282        -9308
+
+--- ALL (2014) Section 3.5 reference findings ----------------------
+  ALL find that earnings differences are similar across genders,
+  with men's penalty slightly larger in absolute value.
+  For race: estimates statistically insignificant for Black students
+  due to sample size; Hispanic transfers similar to white transfers.

@@ -1,0 +1,27 @@
+=================================================================
+ COMMON-SAMPLE M1-M7 LADDER
+ All specifications fit on a single complete-case sample of N = 740 
+ (held fixed across M1 to M7 so that coefficient movement
+  reflects only the conditioning set, not sample composition)
+=================================================================
+
+Median FTE annual wage in common sample: $88245
+
+Spec                       beta_log           SE            p          N         $/yr
+M1_raw                      -0.1458       0.0563       0.0098        740       -12863
+M2_ability                  -0.0664       0.0564       0.2394        740        -5861
+M3_demographics             -0.0798       0.0574       0.1648        740        -7043
+M4_ses                      -0.0836       0.0576       0.1473        740        -7380
+M5_achenbach                -0.0770       0.0582       0.1860        740        -6798
+M6_parentEd                 -0.0765       0.0582       0.1891        740        -6753
+M7_geog_a12                 -0.0688       0.0583       0.2387        740        -6069
+
+---  COMMON-SAMPLE DECOMPOSITION  ---
+
+Ability (M1 -> M2)                      :  54.4%
+Demographics (M2 -> M3)                 :  -9.2%
+Family income (M3 -> M4)                :  -2.6%
+Achenbach 1997 (M4 -> M5)               :   4.5%
+Parent education (M5 -> M6)             :   0.4%
+Age-12 geography (M6 -> M7)             :   5.3%
+RESIDUAL (|M7| / |M1|)                  :  47.2%
