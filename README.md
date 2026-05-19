@@ -44,8 +44,7 @@ at the available sample size.
 │   ├── main.tex                  # paper source
 │   ├── refs.bib                  # bibliography
 │   ├── aer.bst                   # AER bibliography style
-│   ├── main.pdf                  # compiled paper
-│   └── motivation_screenshots/
+│   └── main.pdf                  # compiled paper
 ├── .here                         # marker for here::here() resolution
 ├── .gitignore
 └── README.md
